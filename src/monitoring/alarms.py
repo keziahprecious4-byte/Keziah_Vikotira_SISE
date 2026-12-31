@@ -7,7 +7,6 @@ LINES = [
     ("p95_latency_ms", 200, "auto_chart", "charge_nurse"),      # 95% of answers must be faster than this
 ]
 
-
 def check_alarms(metrics, notify=print, lines=LINES):
     #Returns the list of alarms that fired this cycle.
     fired = []

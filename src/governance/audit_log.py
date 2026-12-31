@@ -4,7 +4,6 @@ import json
 import time
 from pathlib import Path
 
-
 class AuditLog:
     def __init__(self, path):
         self.path = Path(path)

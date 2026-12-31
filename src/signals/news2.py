@@ -1,6 +1,5 @@
 """Simple NEWS2 score from vital signs (higher = sicker). Person A replaces this with her version."""
 
-
 def news2(r):
     s = 0
     s += 3 if r["rr"] <= 8 else 1 if r["rr"] <= 11 else 0 if r["rr"] <= 20 else 2 if r["rr"] <= 24 else 3

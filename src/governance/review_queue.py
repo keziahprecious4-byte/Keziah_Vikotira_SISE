@@ -2,12 +2,10 @@
 Rule: an item only leaves the queue when a named person gives a written reason.
 (Person A owns this pattern. This is a small version so the loop runs; replace it with hers.)"""
 
-
 class ReviewItem:
     def __init__(self, feature, payload, reason):
         self.feature, self.payload, self.reason = feature, payload, reason
         self.status, self.reviewer, self.review_reason = "pending", "", ""
-
 
 class ReviewQueue:
     def __init__(self):

@@ -8,7 +8,6 @@ LAST = ["Berger", "Novak", "Huber", "Weiss", "Bauer", "Kral", "Moser", "Fuchs", 
 SHIFT_EXTRA = [3, 0, -3]    # day shift is busiest, night is quietest
 PATIENTS_PER_NURSE = 5
 
-
 class WardSim:
     def __init__(self, seed=0):
         self.rng = np.random.default_rng(seed)

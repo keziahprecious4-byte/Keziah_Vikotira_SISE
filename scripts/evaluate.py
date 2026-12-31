@@ -14,7 +14,6 @@ from src.ward_sim import WardSim
 
 VITALS = ("hr", "spo2", "rr", "sbp", "temp")
 
-
 def ece(confidences, correct, bins=5):
     #Expected calibration error. 0 = when the model says 80% sure it is right 80% of the time.
     conf, ok = np.array(confidences, float), np.array(correct, float)
@@ -25,13 +24,11 @@ def ece(confidences, correct, bins=5):
             total += inside.mean() * abs(conf[inside].mean() - ok[inside].mean())
     return float(total)
 
-
 def recall_and_fpr(predicted, truth):
     predicted, truth = np.array(predicted, bool), np.array(truth, bool)
     recall = (predicted & truth).sum() / max(truth.sum(), 1)            # broken readings we caught
     fpr = (predicted & ~truth).sum() / max((~truth).sum(), 1)           # good readings wrongly flagged
     return float(recall), float(fpr)
-
 
 def eval_autochart(seed=11, shifts=25):
     sim = WardSim(seed)
@@ -52,7 +49,6 @@ def eval_autochart(seed=11, shifts=25):
     return {"n": len(truth), "model_recall": m_recall, "model_fpr": m_fpr, "rule_recall": b_recall,
             "rule_fpr": b_fpr, "ece": ece(conf, right), "beats_baseline": m_recall > b_recall and m_fpr <= b_fpr + 0.05}
 
-
 def eval_staffing(seed=7, shifts=66, warmup=24):
     #Pretend to forecast every shift from the shifts before it, then compare with the nurses really needed.
     sim = WardSim(seed)
@@ -72,7 +68,6 @@ def eval_staffing(seed=7, shifts=66, warmup=24):
         inside.append(p["value"]["nurses_low"] <= truth <= p["value"]["nurses_high"])
     return {"n": len(model_err), "model_error": float(np.mean(model_err)), "rule_error": float(np.mean(rule_err)),
             "interval_coverage": float(np.mean(inside)), "beats_baseline": np.mean(model_err) < np.mean(rule_err)}
-
 
 if __name__ == "__main__":
     a, s = eval_autochart(), eval_staffing()

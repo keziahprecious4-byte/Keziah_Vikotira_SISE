@@ -27,20 +27,17 @@ from src.ward_sim import WardSim
 
 VITALS = ("hr", "spo2", "rr", "sbp", "temp")
 
-
 def nurse_checks(record):
     #Stand-in for the nurse at the bedside: rejects readings that really are broken sensors.
     if record["artefact_truth"]:
         return False, "re-measure: sensor problem"
     return True, "reading matches the patient"
 
-
 def charge_nurse_checks(proposal):
     #Stand-in for the charge nurse: approves unless the change is bigger than 2 nurses.
     if abs(proposal["nurses"] - proposal["current"]) > 2:
         return False, "change too big, keep the current roster"
     return True, "looks right for the expected workload"
-
 
 def run(cycles=4, spike_cycle=0, fail_cycle=0, seed=0, log_path="data/audit_log.jsonl", notify=print):
     Path(log_path).unlink(missing_ok=True)
@@ -114,7 +111,6 @@ def run(cycles=4, spike_cycle=0, fail_cycle=0, seed=0, log_path="data/audit_log.
               f"{'approved' if ok else 'rejected'}; {sent_to_nurse} readings to a nurse; "
               f"load {result['load']} vs capacity {result['capacity']}, overtime {result['overtime_h']} h")
     return rows
-
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
